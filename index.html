@@ -3334,13 +3334,15 @@
 
     /* ===================== V12: SEAMLESS INTRO VIDEO + TRUE STANDALONE HEADER CLEARANCE ===================== */
     /* 1. Seamless full-viewport starry space intro video (no top red bleed, no harsh bottom black bar!) */
-    .intro-video-backdrop.open {
-      position: fixed !important;
-      inset: 0 !important;
-      width: 100vw !important;
-      height: 100dvh !important;
-      background: #000 !important;
-      z-index: 115 !important;
+    @media (max-width: 559px) {
+      body.fullscreen-phone .intro-video-backdrop.open {
+        position: fixed !important;
+        inset: 0 !important;
+        width: 100vw !important;
+        height: 100dvh !important;
+        background: #000 !important;
+        z-index: 115 !important;
+      }
     }
     body.fullscreen-phone .siri-edge-glow {
       position: fixed !important;

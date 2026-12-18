@@ -3331,6 +3331,54 @@
       }
     }
 
+
+    /* ===================== V12: SEAMLESS INTRO VIDEO + TRUE STANDALONE HEADER CLEARANCE ===================== */
+    /* 1. Seamless full-viewport starry space intro video (no top red bleed, no harsh bottom black bar!) */
+    .intro-video-backdrop.open {
+      position: fixed !important;
+      inset: 0 !important;
+      width: 100vw !important;
+      height: 100dvh !important;
+      background: #000 !important;
+      z-index: 115 !important;
+    }
+    body.fullscreen-phone .siri-edge-glow {
+      position: fixed !important;
+      inset: 0 !important;
+      z-index: 120 !important;
+      pointer-events: none !important;
+    }
+    #introVideoEl {
+      width: 100% !important;
+      height: 100% !important;
+      object-fit: contain !important;
+      background: #000 !important;
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 10%, #000 90%, transparent 100%);
+      mask-image: linear-gradient(to bottom, transparent 0%, #000 10%, #000 90%, transparent 100%);
+    }
+
+    /* 2. Truly push .phone-screen BELOW iOS standalone blur band (absolute .screen-bg moves WITH it!) */
+    @media (display-mode: standalone) and (max-width: 559px) {
+      body.fullscreen-phone {
+        background: #e33336 !important;
+      }
+      body.fullscreen-phone .phone-frame {
+        padding-top: 0 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: flex-start !important;
+        background: #e33336 !important;
+        height: 100dvh !important;
+      }
+      body.fullscreen-phone .phone-screen {
+        margin-top: calc(env(safe-area-inset-top, 44px) + 18px) !important;
+        height: calc(100dvh - env(safe-area-inset-top, 44px) - 18px) !important;
+        width: 100% !important;
+        position: relative !important;
+        flex: 0 0 auto !important;
+      }
+    }
+
   </style>
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />

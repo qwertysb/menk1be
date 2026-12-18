@@ -3320,7 +3320,8 @@
         max-width: 100vw !important;
         max-height: 100dvh !important;
         aspect-ratio: auto !important;
-        padding: 0 !important;
+        padding: 46px 0 0 0 !important;
+        box-sizing: border-box !important;
         margin: 0 !important;
         background: #e33336 !important;
         display: flex !important;
@@ -3329,7 +3330,7 @@
       }
       body.fullscreen-phone .phone-screen {
         width: 100% !important;
-        height: 100% !important;
+        height: calc(100dvh - 46px) !important;
         margin: 0 !important;
         position: relative !important;
         background: #e33336 !important;
@@ -3364,17 +3365,7 @@
       }
     }
 
-    /* Standalone Home Screen: push screen 32px down on pure #e33336 so "İyi günler Selim," clears iOS top blur cleanly with zero black bar */
-    @media (display-mode: standalone) and (max-width: 559px) {
-      body.fullscreen-phone .phone-frame {
-        padding-top: 32px !important;
-        box-sizing: border-box !important;
-        background: #e33336 !important;
-      }
-      body.fullscreen-phone .phone-screen {
-        height: calc(100dvh - 32px) !important;
-      }
-    }
+
 
     @media (max-width: 559px) {
       body.fullscreen-phone .siri-edge-glow {

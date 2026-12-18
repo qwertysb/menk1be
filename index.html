@@ -3023,11 +3023,269 @@
       }
     }
 
+
+    /* ===================== CRISP UNBLURRED iOS STATUS BAR IN STANDALONE ===================== */
+    @media (max-width: 559px) {
+      body.fullscreen-phone,
+      body.fullscreen-phone .phone-frame,
+      body.fullscreen-phone .phone-screen {
+        background: #e33336 !important;
+      }
+    }
+    @media (display-mode: standalone) and (max-width: 559px) {
+      body.fullscreen-phone .phone-frame {
+        padding-top: env(safe-area-inset-top, 18px) !important;
+        height: 100dvh !important;
+        box-sizing: border-box !important;
+        background: #e33336 !important;
+      }
+      body.fullscreen-phone .phone-screen {
+        height: 100% !important;
+      }
+    }
+
+
+    /* ===================== V6: MASCOT PICKER & ANIMATIONS ===================== */
+    .mascot-pick-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .mascot-pick-grid .style-btn {
+      padding: 8px 6px !important;
+      font-size: 11px !important;
+      white-space: nowrap !important;
+    }
+    @keyframes tinkHeartbeat {
+      0%, 100% { transform: scale(1); }
+      14%      { transform: scale(1.13); }
+      26%      { transform: scale(0.97); }
+      38%      { transform: scale(1.10); }
+      52%      { transform: scale(1); }
+    }
+    @keyframes tinkSpark {
+      0%, 100% { transform: translateY(0) scale(1); opacity: 1; }
+      50%      { transform: translateY(-2.5px) scale(1.12); opacity: 0.9; }
+    }
+    @keyframes walleTilt {
+      0%, 100% { transform: rotate(0deg); }
+      30%      { transform: rotate(-4deg); }
+      70%      { transform: rotate(4deg); }
+    }
+    @keyframes mickeyBob {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50%      { transform: translateY(-2px) rotate(1.5deg); }
+    }
+    .tink-heart { transform-origin: 50px 63px; animation: tinkHeartbeat 1.55s ease-in-out infinite; }
+    .tink-spark { transform-origin: 50px 14px; animation: tinkSpark 2.2s ease-in-out infinite; }
+    .walle-head { transform-origin: 50px 36px; animation: walleTilt 3.6s ease-in-out infinite; }
+    .mickey-head { transform-origin: 50px 56px; animation: mickeyBob 2.8s ease-in-out infinite; }
+
+
+    /* ===================== V8: NEON-FRAMED INLINE INTRO VIDEO CARD ===================== */
+    .quick-chips .chip-btn {
+      font-size: 9.5px !important;
+      padding: 6px 7px !important;
+      white-space: nowrap !important;
+    }
+    .quick-chips .chip-btn.intro-chip {
+      background: linear-gradient(135deg, rgba(229,0,25,0.34), rgba(255,107,43,0.28)) !important;
+      border-color: rgba(255, 110, 80, 0.65) !important;
+      color: #fff !important;
+    }
+
+    .intro-video-backdrop {
+      position: absolute;
+      inset: 0;
+      z-index: 95;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(5, 6, 12, 0.48);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .intro-video-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .intro-video-card {
+      position: relative;
+      width: 78%;
+      max-height: 76%;
+      aspect-ratio: 9 / 16;
+      border-radius: 26px;
+      padding: 3px;
+      transform: scale(0.88) translateY(12px);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72), 0 0 34px var(--intro-glow, rgba(255, 59, 48, 0.62));
+      cursor: pointer;
+      overflow: hidden;
+    }
+    .intro-video-backdrop.open .intro-video-card {
+      transform: scale(1) translateY(0);
+    }
+
+    /* Rotating live neon border matching selected theme */
+    .intro-neon-ring {
+      position: absolute;
+      inset: -45%;
+      background: conic-gradient(from 0deg, #ff0a35, #ff7a2b, #ffe0c2, #ff0a35, #e50019, #ff7a2b, #ff0a35);
+      animation: introNeonSpin 3.6s linear infinite;
+      z-index: 0;
+    }
+    body.neon-theme-tron .intro-video-card { --intro-glow: rgba(0, 240, 255, 0.62); }
+    body.neon-theme-tron .intro-neon-ring {
+      background: conic-gradient(from 0deg, #00f0ff, #ffffff, #0077ff, #00f0ff, #00a8ff, #ffffff, #00f0ff);
+    }
+    body.neon-theme-wow .intro-video-card { --intro-glow: rgba(168, 85, 247, 0.62); }
+    body.neon-theme-wow .intro-neon-ring {
+      background: conic-gradient(from 0deg, #ff2a85, #ffd166, #00f0ff, #a855f7, #ff2a85);
+    }
+    @keyframes introNeonSpin {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    .intro-video-inner {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      border-radius: 23px;
+      overflow: hidden;
+      background: #04050a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #introVideoEl {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      background: #000;
+    }
+
+    .intro-fallback {
+      display: none;
+      position: absolute;
+      inset: 0;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 20px;
+      text-align: center;
+      background: radial-gradient(circle at center, #1d1016 0%, #05060b 74%);
+      color: #fff;
+    }
+    .intro-video-inner.use-fallback #introVideoEl { display: none; }
+    .intro-video-inner.use-fallback .intro-fallback { display: flex; }
+    .intro-fallback-img { width: 112px; height: 112px; object-fit: contain; }
+    .intro-fallback-title { font-size: 18px; font-weight: 800; letter-spacing: 0.01em; }
+    .intro-fallback-sub { font-size: 11px; color: rgba(255,255,255,0.68); }
+
+    .intro-sound-btn {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      z-index: 5;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.32);
+      background: rgba(10, 12, 18, 0.65);
+      color: #fff;
+      font-size: 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+    .intro-video-inner.use-fallback .intro-sound-btn { display: none; }
+
+    .intro-tap-hint {
+      position: absolute;
+      left: 12px;
+      bottom: 15px;
+      z-index: 4;
+      font-size: 10px;
+      font-weight: 600;
+      color: rgba(255,255,255,0.78);
+      background: rgba(0,0,0,0.45);
+      padding: 4px 9px;
+      border-radius: 999px;
+      pointer-events: none;
+    }
+
+
+    /* ===================== V9: FULL SCREEN INSIDE OUTER NEON GLOW ===================== */
+    .siri-edge-glow { z-index: 120 !important; }
+    .intro-video-backdrop {
+      padding: 0 !important;
+      background: #000 !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      z-index: 110 !important;
+    }
+    .intro-video-card {
+      width: 100% !important;
+      height: 100% !important;
+      max-height: none !important;
+      aspect-ratio: auto !important;
+      border-radius: 0 !important;
+      padding: 0 !important;
+      box-shadow: none !important;
+      transform: scale(0.98) !important;
+      background: #000 !important;
+    }
+    .intro-video-backdrop.open .intro-video-card {
+      transform: scale(1) !important;
+    }
+    .intro-neon-ring {
+      display: none !important;
+    }
+    .intro-video-inner {
+      border-radius: 0 !important;
+      background: #000 !important;
+    }
+    #introVideoEl {
+      width: 100% !important;
+      height: 100% !important;
+      object-fit: cover !important;
+    }
+    .quick-chips {
+      display: flex !important;
+      flex-wrap: nowrap !important;
+      gap: 4px !important;
+      overflow-x: auto !important;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .quick-chips::-webkit-scrollbar { display: none; }
+    .quick-chips .chip-btn {
+      font-size: 9px !important;
+      padding: 6px 6px !important;
+      white-space: nowrap !important;
+      flex: 0 0 auto !important;
+      text-align: center !important;
+    }
+
+    .intro-tap-hint { display: none !important; }
+    .intro-fallback { display: none !important; }
+    .intro-sound-btn { display: none !important; }
   </style>
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="theme-color" content="#d9001b" />
+  <meta name="theme-color" content="#e33336" />
 </head>
 <body class="iphone-skin-on device-iphone theme-dark dock-right">
   <div class="snap-dock-overlay" id="snapDockOverlay" aria-hidden="true">
@@ -3179,6 +3437,7 @@
           </div>
           <div class="quick-chips">
             <button class="chip-btn" data-reply="Wings Black kullanılabilir limitin 174.045,14 TL. Bu ay henüz ekstre kesilmedi.">📊 Harcama özeti</button>
+            <button class="chip-btn intro-chip" id="introChipBtn" type="button">✨ Kendini tanıt</button>
             <button class="chip-btn" data-reply="Hızlı para transferi için alıcı adını veya IBAN'ı söylemen yeterli.">⇄ Para transferi</button>
             <button class="chip-btn" data-reply="Yaklaşan faturalarını kontrol ediyorum. Elektrik veya internet faturanı seçebilirsin.">🧾 Fatura öde</button>
           </div>
@@ -3187,8 +3446,19 @@
             <button type="submit" class="send-btn" aria-label="Gönder">↑</button>
           </form>
         </div>
+        <!-- Neon-Framed Inline Intro Video Card (NOT fullscreen, tap anywhere to close) -->
+        <div class="intro-video-backdrop" id="introVideoBackdrop" aria-hidden="true">
+          <div class="intro-video-card" id="introVideoCard" role="dialog" aria-label="Akbank Küp tanıtım videosu">
+            <div class="intro-neon-ring" aria-hidden="true"></div>
+            <div class="intro-video-inner">
+              <video id="introVideoEl" playsinline webkit-playsinline preload="none"></video>
+
+            </div>
+          </div>
+        </div>
       </div>
     </div>
+
     <!-- CONTROL PANEL -->
     <div class="panels-dock" id="panelsDock">
     <div class="control-panel" id="controlPanelA" data-layout-item="panelA">
@@ -3250,6 +3520,15 @@
               <button class="style-btn ai-style-btn" data-aicube="module" title="Notion AI esinli: düzenli 4'lü bilgi blokları">🧩 Modül</button>
               <button class="style-btn ai-style-btn" data-aicube="orbit" title="Meta AI esinli: eğimli yörünge halkası ve uydu çekirdek">🪐 Yörünge</button>
               <button class="style-btn ai-style-btn" data-aicube="pixel" title="Midjourney esinli: prizmatik voksel sanat mozaiği">🎭 Piksel</button>
+            </div>
+            <div class="sub-label" style="margin-top:8px;">Maskotlar</div>
+            <div class="mascot-pick-grid">
+              <button class="style-btn ai-style-btn" data-aicube="tink" title="Tink · Kalbi tık tık atan Akbank maskotu">❤️ Tink</button>
+              <button class="style-btn ai-style-btn" data-aicube="mickey" title="Mickey esinli · Neşeli yuvarlak kulaklı maskot">🐭 Mickey</button>
+              <button class="style-btn ai-style-btn" data-aicube="walle" title="WALL-E esinli · Meraklı dürbün gözlü robot">🤖 WALL-E</button>
+              <button class="style-btn ai-style-btn" data-aicube="penguin" title="Kırmızı atkılı neşeli penguen">🐧 Penguen</button>
+              <button class="style-btn ai-style-btn" data-aicube="cat" title="Sevimli beyaz asistan kedi">🐱 Kedi</button>
+              <button class="style-btn ai-style-btn" data-aicube="panda" title="Kırmızı kalpli tatlı panda">🐼 Panda</button>
             </div>
             <div class="ai-cube-desc" id="aiCubeDesc">Gerçek dönen video küp</div>
 
@@ -3918,7 +4197,8 @@
 
     function updateSiriGlow() {
       const dialogOpen = assistantDialog && assistantDialog.classList.contains('open');
-      const autoActive = (currentState === 'listening' || currentState === 'thinking' || currentState === 'sheet' || dialogOpen);
+      const moodOpen = moodBubble && moodBubble.classList.contains('visible');
+      const autoActive = !!(dialogOpen || moodOpen);
       siriEdgeGlow.classList.toggle('active', siriManualOn || autoActive);
     }
 
@@ -4000,12 +4280,14 @@
     resizeFxCanvas();
     window.addEventListener('resize', resizeFxCanvas);
 
-    function showMood(text, duration = 1800) {
+    function showMood(text, duration = 2200) {
       moodBubble.textContent = text;
       moodBubble.classList.add('visible');
+      updateSiriGlow();
       if (bubbleTimer) clearTimeout(bubbleTimer);
       bubbleTimer = setTimeout(() => {
         moodBubble.classList.remove('visible');
+        updateSiriGlow();
       }, duration);
     }
 
@@ -4550,7 +4832,42 @@
       angularVel = (Math.random() > 0.5 ? 1 : -1) * (880 + Math.random() * 420);
       shakeEnergy = 0.9;
       spawnSparks(posX, posY, 18, 180, '#ff8e53');
-      showMood("Zarlar atıldı!", 1400);
+      const d1 = 1 + Math.floor(Math.random() * 6);
+      const d2 = 1 + Math.floor(Math.random() * 6);
+      const hi = Math.max(d1, d2), lo = Math.min(d1, d2);
+      const tavlaNames = {
+        '6:6': 'Düşeş',
+        '5:5': 'Dübeş',
+        '4:4': 'Dört Cihar',
+        '3:3': 'Düse',
+        '2:2': 'Dübara',
+        '1:1': 'Hep Yek',
+        '6:5': 'Şeş-beş',
+        '6:4': 'Şeş-cihar',
+        '6:3': 'Şeş-ü se',
+        '6:2': 'Şeş-i dü',
+        '6:1': 'Şeş-i yek',
+        '5:4': 'Penc-i cihar',
+        '5:3': 'Penc-ü se',
+        '5:2': 'Penc-i dü',
+        '5:1': 'Penc-ü yek',
+        '4:3': 'Cihar-ı se',
+        '4:2': 'Cihar-ı dü',
+        '4:1': 'Cihar-ı yek',
+        '3:2': 'Seba-i dü',
+        '3:1': 'Se-yek',
+        '2:1': 'Yek-i dü'
+      };
+      const rollName = tavlaNames[`${hi}:${lo}`] || `${hi}:${lo}`;
+      const diceLine = `🎲 ${hi}:${lo} — ${rollName}!`;
+      dialogMsg.textContent = hi === lo
+        ? `Harika atış! ${hi}:${lo} ${rollName} geldi!`
+        : `Zarlar: ${hi}:${lo} (${rollName})`;
+      dialogActionBtn.textContent = 'Tekrar Zar At';
+      activeDialogReply = 'Şansın açık olsun!';
+      positionDialogNearCube();
+      assistantDialog.classList.add('open');
+      showMood(diceLine, 2600);
       playDiceClack(1.0);
     });
 
@@ -4605,10 +4922,91 @@
       });
     });
 
+    // ---------------- INLINE NEON INTRO VIDEO CARD ----------------
+    const introVideoBackdrop = document.getElementById('introVideoBackdrop');
+    const introVideoCard = document.getElementById('introVideoCard');
+    const introVideoInner = introVideoCard.querySelector('.intro-video-inner');
+    const introVideoEl = document.getElementById('introVideoEl');
+    const introChipBtn = document.getElementById('introChipBtn');
+
+
+    function openIntroVideo() {
+      introVideoInner.classList.remove('use-fallback');
+      introVideoBackdrop.classList.add('open');
+      introVideoBackdrop.setAttribute('aria-hidden', 'false');
+      siriEdgeGlow.classList.add('active');
+      introVideoEl.muted = false;
+      try {
+        if (!introVideoEl.getAttribute('src')) {
+          // Local relative path on GitHub Pages; works seamlessly once intro.mp4 is uploaded next to index.html
+          introVideoEl.setAttribute('src', 'intro.mp4');
+        }
+        introVideoEl.currentTime = 0;
+        const p = introVideoEl.play();
+        if (p && p.catch) {
+          p.catch(() => {
+            introVideoEl.muted = true;
+            introVideoEl.play().catch(() => {});
+          });
+        }
+      } catch (err) {}
+    }
+
+    function closeIntroVideo() {
+      if (!introVideoBackdrop.classList.contains('open')) return;
+      introVideoBackdrop.classList.remove('open');
+      introVideoBackdrop.setAttribute('aria-hidden', 'true');
+      try {
+        introVideoEl.pause();
+        introVideoEl.currentTime = 0;
+      } catch (e) {}
+      updateSiriGlow();
+    }
+
+    let triedRemoteIntro = false;
+    introVideoEl.addEventListener('error', () => {
+      if (!triedRemoteIntro) {
+        triedRemoteIntro = true;
+        introVideoEl.setAttribute('src', 'https://qwertysb.github.io/menk1be/intro.mp4');
+        introVideoEl.load();
+        introVideoEl.play().catch(() => {
+          introVideoEl.muted = true;
+          introVideoEl.play().catch(() => {});
+        });
+      }
+    });
+    introVideoEl.addEventListener('ended', closeIntroVideo);
+
+    // Tap anywhere on card OR backdrop to close immediately
+    introVideoBackdrop.addEventListener('click', closeIntroVideo);
+
+
+    if (introChipBtn) {
+      introChipBtn.addEventListener('click', () => {
+        const msg = 'Kendini tanıt';
+        appendChatMsg(msg, 'user');
+        sheetReply.textContent = 'Merhaba! Ben Akbank KÜP.';
+        setTimeout(() => appendChatMsg('Merhaba! Ben Akbank KÜP — tanıtım videom başlıyor.', 'ai'), 180);
+        openIntroVideo();
+      });
+    }
+
     chatForm.addEventListener('submit', e => {
       e.preventDefault();
       const val = chatInput.value.trim();
       if (!val) return;
+      const lower = val.toLowerCase();
+      const norm = lower.replace(/ı/g,'i').replace(/İ/g,'i').replace(/ş/g,'s').replace(/ğ/g,'g').replace(/ü/g,'u').replace(/ö/g,'o').replace(/ç/g,'c');
+      if (norm.includes('tanit') || norm.includes('kimsin') || norm.includes('intro')) {
+        chatInput.blur();
+        const introReply = 'Merhaba! Ben Akbank KÜP — işte tanıtım videom!';
+        sheetReply.textContent = introReply;
+        appendChatMsg(val, 'user');
+        setTimeout(() => appendChatMsg(introReply, 'ai'), 180);
+        chatInput.value = '';
+        openIntroVideo();
+        return;
+      }
       const rText = `"${val}" için hemen bakıyorum — şu an demo modundayız ama her zaman yanındayım!`;
       sheetReply.textContent = rText;
       appendChatMsg(val, "user");
@@ -5348,6 +5746,208 @@
       orbit: 'Meta · Yörünge halkası',
       pixel: 'Midjourney · Voksel mozaik'
     };
+    // Add Tink, Mickey Mouse-inspired & WALL-E-inspired animated mascots
+    AI_CUBE_META.tink = {
+      name: 'Tink',
+      desc: 'Tink · Beyaz peluş, kalbi tık tık',
+      svg: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="tkBodyW" cx="38%" cy="28%" r="72%">
+            <stop offset="0%" stop-color="#ffffff"/>
+            <stop offset="68%" stop-color="#f3f5f8"/>
+            <stop offset="100%" stop-color="#cfd6e2"/>
+          </radialGradient>
+          <radialGradient id="tkHeartR" cx="42%" cy="32%" r="68%">
+            <stop offset="0%" stop-color="#ff5a4f"/>
+            <stop offset="55%" stop-color="#e50019"/>
+            <stop offset="100%" stop-color="#9b0014"/>
+          </radialGradient>
+          <filter id="tkGlowW" x="-40%" y="-40%" width="180%" height="180%">
+            <feGaussianBlur stdDeviation="2" result="b"/>
+            <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+        <!-- Floating 4-point spark star -->
+        <g class="tink-spark" filter="url(#tkGlowW)">
+          <path d="M50 4 Q51.8 11.4 59 13 Q51.8 14.6 50 22 Q48.2 14.6 41 13 Q48.2 11.4 50 4 Z" fill="#fff"/>
+          <path d="M50 8 Q51 11.8 55 13 Q51 14.2 50 18 Q49 14.2 45 13 Q49 11.8 50 8 Z" fill="#e50019"/>
+        </g>
+        <!-- Plush white ear tufts -->
+        <ellipse cx="22" cy="43" rx="10" ry="7" transform="rotate(-24 22 43)" fill="#edf0f5" stroke="#cbd5e1" stroke-width="1"/>
+        <ellipse cx="78" cy="43" rx="10" ry="7" transform="rotate(24 78 43)" fill="#edf0f5" stroke="#cbd5e1" stroke-width="1"/>
+        <!-- Main pearl-white velvet body -->
+        <ellipse cx="50" cy="56" rx="31" ry="30" fill="url(#tkBodyW)" stroke="rgba(148,163,184,0.45)" stroke-width="1.2"/>
+        <!-- Sparkling dark eyes -->
+        <circle cx="41.5" cy="42.5" r="4.3" fill="#181216"/>
+        <circle cx="58.5" cy="42.5" r="4.3" fill="#181216"/>
+        <circle cx="40.1" cy="41" r="1.4" fill="#fff"/>
+        <circle cx="57.1" cy="41" r="1.4" fill="#fff"/>
+        <!-- Soft blush cheeks -->
+        <ellipse cx="33.5" cy="47.2" rx="3.8" ry="2.2" fill="#ff8fa3" opacity="0.65"/>
+        <ellipse cx="66.5" cy="47.2" rx="3.8" ry="2.2" fill="#ff8fa3" opacity="0.65"/>
+        <!-- Warm smile -->
+        <path d="M45.5 48.5 Q50 52.8 54.5 48.5" fill="none" stroke="#4b1d28" stroke-width="2" stroke-linecap="round"/>
+        <!-- Double-beat Akbank red heart chest patch -->
+        <g class="tink-heart">
+          <path d="M50 78 C50 78 33 67.5 33 58.2 C33 53.2 37.2 50 41.8 50 C45.4 50 48.3 52 50 54.8 C51.7 52 54.6 50 58.2 50 C62.8 50 67 53.2 67 58.2 C67 67.5 50 78 50 78 Z" fill="url(#tkHeartR)" stroke="#fff" stroke-width="1.3"/>
+          <!-- Small white-silver triangle badge -->
+          <polygon points="50,59 55.2,67.6 44.8,67.6" fill="#fff" stroke="#e2e8f0" stroke-width="0.9" stroke-linejoin="round"/>
+        </g>
+      </svg>`
+    };
+
+    AI_CUBE_META.mickey = {
+      name: 'Mickey',
+      desc: 'Mickey esinli · Neşeli maskot',
+      svg: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="mkBlk" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#3f434e"/><stop offset="100%" stop-color="#0b0c10"/></radialGradient>
+        </defs>
+        <g class="mickey-head">
+          <!-- Iconic round ears -->
+          <circle cx="24" cy="25" r="16" fill="url(#mkBlk)"/>
+          <circle cx="76" cy="25" r="16" fill="url(#mkBlk)"/>
+          <ellipse cx="20" cy="19" rx="6" ry="3.2" fill="#fff" opacity="0.16" transform="rotate(-25 20 19)"/>
+          <ellipse cx="72" cy="19" rx="6" ry="3.2" fill="#fff" opacity="0.16" transform="rotate(-25 72 19)"/>
+          <!-- Main head -->
+          <circle cx="50" cy="54" r="29" fill="url(#mkBlk)"/>
+          <!-- Classic warm cream face silhouette -->
+          <ellipse cx="40.5" cy="48" rx="11.5" ry="15" fill="#ffe7cc"/>
+          <ellipse cx="59.5" cy="48" rx="11.5" ry="15" fill="#ffe7cc"/>
+          <ellipse cx="50" cy="63" rx="22" ry="16" fill="#ffe7cc"/>
+          <!-- Cheerful eyes -->
+          <ellipse cx="43.5" cy="48" rx="4.2" ry="7.4" fill="#fff" stroke="#18181b" stroke-width="1"/>
+          <ellipse cx="56.5" cy="48" rx="4.2" ry="7.4" fill="#fff" stroke="#18181b" stroke-width="1"/>
+          <ellipse cx="44.2" cy="49.5" rx="2.4" ry="4.5" fill="#111"/>
+          <ellipse cx="55.8" cy="49.5" rx="2.4" ry="4.5" fill="#111"/>
+          <circle cx="43.4" cy="47.2" r="1.1" fill="#fff"/>
+          <circle cx="55" cy="47.2" r="1.1" fill="#fff"/>
+          <!-- Button nose -->
+          <ellipse cx="50" cy="57.5" rx="6" ry="4.2" fill="#111"/>
+          <ellipse cx="48" cy="56" rx="2.1" ry="1.1" fill="#fff" opacity="0.5"/>
+          <!-- Big happy smile -->
+          <path d="M35 63.5 Q50 76 65 63.5" fill="none" stroke="#18181b" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M40 66 Q50 74.5 60 66 Q55 71 50 71 Q45 71 40 66 Z" fill="#e50019"/>
+          <!-- Subtle Akbank red collar / bow accent -->
+          <ellipse cx="50" cy="84" rx="11" ry="4.5" fill="#e50019"/>
+          <circle cx="50" cy="84" r="3.4" fill="#fff"/>
+        </g>
+      </svg>`
+    };
+
+    AI_CUBE_META.walle = {
+      name: 'WALL-E',
+      desc: 'WALL-E esinli · Dürbün gözlü robot',
+      svg: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="weBody" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f6c453"/><stop offset="65%" stop-color="#d89216"/><stop offset="100%" stop-color="#8c5408"/></linearGradient>
+          <linearGradient id="weLens" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#334155"/><stop offset="100%" stop-color="#0f172a"/></linearGradient>
+        </defs>
+        <!-- Treads -->
+        <rect x="17" y="74" width="16" height="17" rx="5" fill="#27272a" stroke="#52525b" stroke-width="1.5"/>
+        <rect x="67" y="74" width="16" height="17" rx="5" fill="#27272a" stroke="#52525b" stroke-width="1.5"/>
+        <!-- Boxy ochre body -->
+        <rect x="26" y="48" width="48" height="36" rx="7" fill="url(#weBody)" stroke="#7c4a0a" stroke-width="1.8"/>
+        <!-- Chest control plate -->
+        <rect x="33" y="54" width="34" height="16" rx="3.5" fill="#cbd5e1" stroke="#475569" stroke-width="1.2"/>
+        <!-- Akbank glowing charge heart/bar -->
+        <rect x="38" y="59" width="18" height="6" rx="2" fill="#e50019"/>
+        <circle cx="61.5" cy="62" r="2.8" fill="#22c55e"/>
+        <!-- Neck stalk -->
+        <rect x="46" y="38" width="8" height="12" rx="2" fill="#94a3b8"/>
+        <!-- Expressive tilting binocular head -->
+        <g class="walle-head">
+          <g transform="rotate(-7 35 28)">
+            <rect x="19" y="16" width="28" height="24" rx="10" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+            <rect x="23" y="20" width="20" height="16" rx="7.5" fill="url(#weLens)"/>
+            <circle cx="35" cy="28" r="5" fill="#0ea5e9" opacity="0.4"/>
+            <circle cx="30" cy="25" r="2.8" fill="#fff"/>
+          </g>
+          <g transform="rotate(7 65 28)">
+            <rect x="53" y="16" width="28" height="24" rx="10" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+            <rect x="57" y="20" width="20" height="16" rx="7.5" fill="url(#weLens)"/>
+            <circle cx="65" cy="28" r="5" fill="#0ea5e9" opacity="0.4"/>
+            <circle cx="62" cy="25" r="2.8" fill="#fff"/>
+          </g>
+        </g>
+      </svg>`
+    };
+
+    
+    AI_CUBE_META.penguin = {
+      name: 'Penguen',
+      desc: 'Kırmızı atkılı penguen',
+      svg: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <g class="mickey-head">
+          <ellipse cx="38" cy="83" rx="9" ry="5" fill="#f59e0b"/>
+          <ellipse cx="62" cy="83" rx="9" ry="5" fill="#f59e0b"/>
+          <ellipse cx="50" cy="52" rx="28" ry="33" fill="#18181b"/>
+          <ellipse cx="22" cy="55" rx="7" ry="18" transform="rotate(14 22 55)" fill="#27272a"/>
+          <ellipse cx="78" cy="55" rx="7" ry="18" transform="rotate(-14 78 55)" fill="#27272a"/>
+          <ellipse cx="50" cy="57" rx="19" ry="24" fill="#ffffff"/>
+          <circle cx="42" cy="39" r="4" fill="#111"/>
+          <circle cx="58" cy="39" r="4" fill="#111"/>
+          <circle cx="40.8" cy="37.6" r="1.4" fill="#fff"/>
+          <circle cx="56.8" cy="37.6" r="1.4" fill="#fff"/>
+          <ellipse cx="35" cy="44" rx="3.2" ry="1.8" fill="#fda4af" opacity="0.7"/>
+          <ellipse cx="65" cy="44" rx="3.2" ry="1.8" fill="#fda4af" opacity="0.7"/>
+          <polygon points="50,42 56,47 50,51 44,47" fill="#f59e0b"/>
+          <!-- Akbank red scarf -->
+          <path d="M27 56 Q50 63 73 56 L72 62 Q50 69 28 62 Z" fill="#e50019"/>
+          <rect x="57" y="59" width="7" height="16" rx="3" fill="#c90016"/>
+        </g>
+      </svg>`
+    };
+
+    AI_CUBE_META.cat = {
+      name: 'Kedi',
+      desc: 'Beyaz asistan kedi',
+      svg: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <g class="mickey-head">
+          <polygon points="24,42 20,14 42,28" fill="#fff" stroke="#cbd5e1" stroke-width="1.5" stroke-linejoin="round"/>
+          <polygon points="76,42 80,14 58,28" fill="#fff" stroke="#cbd5e1" stroke-width="1.5" stroke-linejoin="round"/>
+          <polygon points="27,36 25,21 37,29" fill="#fda4af"/>
+          <polygon points="73,36 75,21 63,29" fill="#fda4af"/>
+          <ellipse cx="50" cy="54" rx="30" ry="27" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+          <circle cx="39" cy="50" r="4.2" fill="#18181b"/>
+          <circle cx="61" cy="50" r="4.2" fill="#18181b"/>
+          <circle cx="37.6" cy="48.5" r="1.4" fill="#fff"/>
+          <circle cx="59.6" cy="48.5" r="1.4" fill="#fff"/>
+          <ellipse cx="30" cy="56" rx="4" ry="2.2" fill="#fda4af" opacity="0.72"/>
+          <ellipse cx="70" cy="56" rx="4" ry="2.2" fill="#fda4af" opacity="0.72"/>
+          <polygon points="50,54 53.5,58 46.5,58" fill="#f43f5e"/>
+          <path d="M44 60 Q47 64 50 60 Q53 64 56 60" fill="none" stroke="#334155" stroke-width="1.8" stroke-linecap="round"/>
+          <g stroke="#94a3b8" stroke-width="1.3" stroke-linecap="round">
+            <line x1="16" y1="53" x2="27" y2="55"/><line x1="15" y1="59" x2="27" y2="59"/>
+            <line x1="84" y1="53" x2="73" y2="55"/><line x1="85" y1="59" x2="73" y2="59"/>
+          </g>
+          <path d="M31 74 Q50 82 69 74" fill="none" stroke="#e50019" stroke-width="4.5" stroke-linecap="round"/>
+          <circle cx="50" cy="80" r="5" fill="#fbbf24" stroke="#b45309" stroke-width="1.2"/>
+        </g>
+      </svg>`
+    };
+
+    AI_CUBE_META.panda = {
+      name: 'Panda',
+      desc: 'Kalpli tatlı panda',
+      svg: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <g class="mickey-head">
+          <circle cx="25" cy="27" r="12" fill="#18181b"/>
+          <circle cx="75" cy="27" r="12" fill="#18181b"/>
+          <ellipse cx="50" cy="54" rx="31" ry="29" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+          <ellipse cx="37" cy="49" rx="9" ry="11" transform="rotate(-14 37 49)" fill="#18181b"/>
+          <ellipse cx="63" cy="49" rx="9" ry="11" transform="rotate(14 63 49)" fill="#18181b"/>
+          <circle cx="38.5" cy="48.5" r="3.4" fill="#fff"/>
+          <circle cx="61.5" cy="48.5" r="3.4" fill="#fff"/>
+          <circle cx="39" cy="49" r="1.8" fill="#111"/>
+          <circle cx="61" cy="49" r="1.8" fill="#111"/>
+          <ellipse cx="50" cy="59" rx="4.5" ry="3.2" fill="#18181b"/>
+          <path d="M44 64 Q50 69 56 64" fill="none" stroke="#18181b" stroke-width="2" stroke-linecap="round"/>
+          <path d="M50 83 C50 83 41 77.5 41 72.5 C41 69.8 43.2 68 45.7 68 C47.6 68 49.1 69 50 70.5 C50.9 69 52.4 68 54.3 68 C56.8 68 59 69.8 59 72.5 C59 77.5 50 83 50 83 Z" fill="#e50019" stroke="#fff" stroke-width="1.1"/>
+        </g>
+      </svg>`
+    };
+
     Object.keys(SHORT_AI_DESC).forEach(k => {
       if (AI_CUBE_META[k]) AI_CUBE_META[k].desc = SHORT_AI_DESC[k];
     });

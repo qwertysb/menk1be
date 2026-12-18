@@ -2336,8 +2336,8 @@
     }
     body.dock-top .phone-frame,
     body.dock-bottom .phone-frame {
-      height: min(62dvh, 540px) !important;
-      max-width: 280px !important;
+      height: min(86dvh, 720px) !important;
+      max-width: 368px !important;
     }
 
     /* Single Seamless Control Panel Card */
@@ -3381,10 +3381,37 @@
       }
     }
 
+
+    /* ===================== V13 FINAL: NO PHONE SCALE, ZERO iOS BLUR, SEAMLESS VIDEO ===================== */
+    @media (display-mode: standalone) and (max-width: 559px) {
+      body.fullscreen-phone {
+        background: #000 !important;
+      }
+      body.fullscreen-phone .phone-frame {
+        padding-top: 0 !important;
+        background: #000 !important;
+      }
+      body.fullscreen-phone .phone-screen {
+        margin-top: 0 !important;
+        height: 100dvh !important;
+      }
+    }
+
+    /* Clean seamless video playback (paired with 720x1558 star-extended intro.mp4) */
+    #introVideoEl {
+      width: 100% !important;
+      height: 100% !important;
+      object-fit: cover !important;
+      object-position: center center !important;
+      background: #000 !important;
+      -webkit-mask-image: none !important;
+      mask-image: none !important;
+    }
+
   </style>
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
   <meta name="theme-color" content="#e33336" />
 </head>
 <body class="iphone-skin-on device-iphone theme-dark dock-right">
@@ -4529,6 +4556,8 @@
     let diceTiltX = 0;
     let diceTiltY = 0;
     let shakeEnergy = 0;
+    let didShakeDice = false;
+    let pendingDiceTimer = null;
     let prevDragVx = 0;
     let lastClackTime = 0;
     let isDraggingCube = false;
@@ -4744,7 +4773,8 @@
             shakeEnergy = Math.min(1.0, shakeEnergy + (reversed ? 0.55 : 0.14));
             playDiceClack(shakeEnergy);
             if (reversed && shakeEnergy > 0.65) {
-              showMood("Zarlar atılıyor!", 1000);
+              didShakeDice = true;
+              showMood("Zarlar atılıyor!", 1200);
             }
           } else {
             shakeEnergy = Math.max(0, shakeEnergy - dt * 2.2);
@@ -4797,6 +4827,8 @@
       const py = e.clientY - r.top;
 
       isDraggingCube = true;
+      didShakeDice = false;
+      if (pendingDiceTimer) { clearTimeout(pendingDiceTimer); pendingDiceTimer = null; }
       hideProactiveDialog();
       returningHome = false;
       movedDist = 0;
@@ -4902,6 +4934,22 @@
           angularVel += dir * (420 + shakeEnergy * 520);
           playDiceClack(0.95);
         }
+        if (didShakeDice) {
+          didShakeDice = false;
+          if (pendingDiceTimer) clearTimeout(pendingDiceTimer);
+          pendingDiceTimer = setTimeout(() => {
+            pendingDiceTimer = null;
+            if (!isDraggingCube) announceTavlaRoll();
+          }, 520);
+        }
+      }
+      if (didShakeDice && distHome < SNAP_DRAG_RADIUS) {
+        didShakeDice = false;
+        if (pendingDiceTimer) clearTimeout(pendingDiceTimer);
+        pendingDiceTimer = setTimeout(() => {
+          pendingDiceTimer = null;
+          if (!isDraggingCube) announceTavlaRoll();
+        }, 520);
       }
     }
 
@@ -4923,42 +4971,36 @@
     });
 
     // ---------------- WOW ACTION BUTTONS ----------------
-    btnDiceLaunch.addEventListener('click', () => {
-      if (currentState === 'sheet') setState('idle');
-      returningHome = false;
-      const angle = Math.PI * (0.18 + Math.random() * 0.25);
-      velX = Math.cos(angle) * (680 + Math.random() * 380);
-      velY = Math.sin(angle) * (620 + Math.random() * 340);
-      angularVel = (Math.random() > 0.5 ? 1 : -1) * (880 + Math.random() * 420);
-      shakeEnergy = 0.9;
+    const TAVLA_NAMES = {
+      '6:6': 'Düşeş',
+      '5:5': 'Dübeş',
+      '4:4': 'Dört Cihar',
+      '3:3': 'Düse',
+      '2:2': 'Dübara',
+      '1:1': 'Hep Yek',
+      '6:5': 'Şeş-beş',
+      '6:4': 'Şeş-cihar',
+      '6:3': 'Şeş-ü se',
+      '6:2': 'Şeş-i dü',
+      '6:1': 'Şeş-i yek',
+      '5:4': 'Penc-i cihar',
+      '5:3': 'Penc-ü se',
+      '5:2': 'Penc-i dü',
+      '5:1': 'Penc-ü yek',
+      '4:3': 'Cihar-ı se',
+      '4:2': 'Cihar-ı dü',
+      '4:1': 'Cihar-ı yek',
+      '3:2': 'Seba-i dü',
+      '3:1': 'Se-yek',
+      '2:1': 'Yek-i dü'
+    };
+
+    function announceTavlaRoll() {
       spawnSparks(posX, posY, 18, 180, '#ff8e53');
       const d1 = 1 + Math.floor(Math.random() * 6);
       const d2 = 1 + Math.floor(Math.random() * 6);
       const hi = Math.max(d1, d2), lo = Math.min(d1, d2);
-      const tavlaNames = {
-        '6:6': 'Düşeş',
-        '5:5': 'Dübeş',
-        '4:4': 'Dört Cihar',
-        '3:3': 'Düse',
-        '2:2': 'Dübara',
-        '1:1': 'Hep Yek',
-        '6:5': 'Şeş-beş',
-        '6:4': 'Şeş-cihar',
-        '6:3': 'Şeş-ü se',
-        '6:2': 'Şeş-i dü',
-        '6:1': 'Şeş-i yek',
-        '5:4': 'Penc-i cihar',
-        '5:3': 'Penc-ü se',
-        '5:2': 'Penc-i dü',
-        '5:1': 'Penc-ü yek',
-        '4:3': 'Cihar-ı se',
-        '4:2': 'Cihar-ı dü',
-        '4:1': 'Cihar-ı yek',
-        '3:2': 'Seba-i dü',
-        '3:1': 'Se-yek',
-        '2:1': 'Yek-i dü'
-      };
-      const rollName = tavlaNames[`${hi}:${lo}`] || `${hi}:${lo}`;
+      const rollName = TAVLA_NAMES[`${hi}:${lo}`] || `${hi}:${lo}`;
       const diceLine = `🎲 ${hi}:${lo} — ${rollName}!`;
       dialogMsg.textContent = hi === lo
         ? `Harika atış! ${hi}:${lo} ${rollName} geldi!`
@@ -4969,6 +5011,17 @@
       assistantDialog.classList.add('open');
       showMood(diceLine, 2600);
       playDiceClack(1.0);
+    }
+
+    btnDiceLaunch.addEventListener('click', () => {
+      if (currentState === 'sheet') setState('idle');
+      returningHome = false;
+      const angle = Math.PI * (0.18 + Math.random() * 0.25);
+      velX = Math.cos(angle) * (680 + Math.random() * 380);
+      velY = Math.sin(angle) * (620 + Math.random() * 340);
+      angularVel = (Math.random() > 0.5 ? 1 : -1) * (880 + Math.random() * 420);
+      shakeEnergy = 0.9;
+      announceTavlaRoll();
     });
 
     btnTurboSpin.addEventListener('click', () => {

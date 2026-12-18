@@ -2953,7 +2953,59 @@
       50%      { transform: translateX(-50%) translateY(-3px) translateZ(10px); }
     }
 
+
+    /* ===================== TRUE EDGE-TO-EDGE MOBILE FULLSCREEN ===================== */
+    @media (max-width: 559px) {
+      body.fullscreen-phone {
+        padding: 0 !important;
+        margin: 0 !important;
+        width: 100vw !important;
+        height: 100dvh !important;
+        min-height: 100dvh !important;
+        overflow: hidden !important;
+        display: block !important;
+      }
+      body.fullscreen-phone .workspace {
+        display: block !important;
+        width: 100vw !important;
+        height: 100dvh !important;
+        max-width: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        gap: 0 !important;
+      }
+      body.fullscreen-phone .phone-frame {
+        width: 100vw !important;
+        height: 100dvh !important;
+        max-width: none !important;
+        max-height: none !important;
+        aspect-ratio: auto !important;
+        border-radius: 0 !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        box-shadow: none !important;
+        background: transparent !important;
+      }
+      body.fullscreen-phone .phone-screen,
+      body.fullscreen-phone .siri-edge-glow {
+        width: 100% !important;
+        height: 100% !important;
+        border-radius: 0 !important;
+      }
+      body.fullscreen-phone .iphone-btn,
+      body.fullscreen-phone .iphone-island,
+      body.fullscreen-phone .punch-hole,
+      body.fullscreen-phone .iphone-home-bar,
+      body.fullscreen-phone .phone-frame-sheen {
+        display: none !important;
+      }
+    }
+
   </style>
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#d9001b" />
 </head>
 <body class="iphone-skin-on device-iphone theme-dark dock-right">
   <div class="snap-dock-overlay" id="snapDockOverlay" aria-hidden="true">
